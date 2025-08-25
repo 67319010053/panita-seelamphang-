@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เปลี่ยนสีพื้นหลัง</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.5s ease;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            max-width: 500px;
+            width: 100%;
+        }
+
+        h1 {
+            color: #2d3436;
+            margin-bottom: 30px;
+            font-size: 32px;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            color: #636e72;
+            margin-bottom: 40px;
+            font-size: 18px;
+            line-height: 1.5;
+        }
+
+        .button-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .color-btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 15px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: white;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+            min-width: 120px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .color-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .color-btn:hover::before {
+            left: 100%;
+        }
+
+        .red-btn {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.4);
+        }
+
+        .red-btn:hover {
+            background: linear-gradient(135deg, #c0392b 0%, #a93226 100%);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(231, 76, 60, 0.5);
+        }
+
+        .green-btn {
+            background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+            box-shadow: 0 5px 15px rgba(39, 174, 96, 0.4);
+        }
+
+        .green-btn:hover {
+            background: linear-gradient(135deg, #229954 0%, #1e8449 100%);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(39, 174, 96, 0.5);
+        }
+
+        .blue-btn {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+        }
+
+        .blue-btn:hover {
+            background: linear-gradient(135deg, #2980b9 0%, #21618c 100%);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(52, 152, 219, 0.5);
+        }
+
+        .color-btn:active {
+            transform: translateY(-1px);
+        }
+
+        .current-color {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .current-color h3 {
+            color: #2d3436;
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+
+        .color-display {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2d3436;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .emoji {
+            font-size: 24px;
+            margin: 0 10px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 30px 20px;
+            }
+            
+            h1 {
+                font-size: 28px;
+            }
+            
+            .button-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .color-btn {
+                width: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎨 เปลี่ยนสีพื้นหลัง</h1>
+        <p class="subtitle">คลิกปุ่มด้านล่างเพื่อเปลี่ยนสีพื้นหลังของหน้าเว็บ</p>
+        
+        <div class="button-container">
+            <button class="color-btn red-btn" id="redBtn">
+                <span class="emoji">🔴</span>แดง<span class="emoji">🔴</span>
+            </button>
+            <button class="color-btn green-btn" id="greenBtn">
+                <span class="emoji">🟢</span>เขียว<span class="emoji">🟢</span>
+            </button>
+            <button class="color-btn blue-btn" id="blueBtn">
+                <span class="emoji">🔵</span>น้ำเงิน<span class="emoji">🔵</span>
+            </button>
+        </div>
+        
+        <div class="current-color">
+            <h3>สีพื้นหลังปัจจุบัน:</h3>
+            <div class="color-display" id="currentColorText">ไล่เฉดสี (เริ่มต้น)</div>
+        </div>
+    </div>
+
+    <script>
+        // รับ reference ของ elements
+        const redBtn = document.getElementById('redBtn');
+        const greenBtn = document.getElementById('greenBtn');
+        const blueBtn = document.getElementById('blueBtn');
+        const currentColorText = document.getElementById('currentColorText');
+        const body = document.body;
+
+        // ฟังก์ชันเปลี่ยนสีพื้นหลังและอัพเดทข้อความ
+        function changeBackgroundColor(color, colorName, gradient) {
+            body.style.background = gradient;
+            currentColorText.textContent = colorName;
+            
+            // เพิ่มเอฟเฟกต์แอนิเมชัน
+            body.style.transform = 'scale(1.01)';
+            setTimeout(() => {
+                body.style.transform = 'scale(1)';
+            }, 200);
+        }
+
+        // เพิ่ม Event Listeners สำหรับปุ่มแดง
+        redBtn.addEventListener('click', function() {
+            changeBackgroundColor(
+                '#e74c3c', 
+                'แดง 🔴', 
+                'linear-gradient(135deg, #e74c3c 0%, #c0392b 100%)'
+            );
+            console.log('เปลี่ยนเป็นสีแดง');
+        });
+
+        // เพิ่ม Event Listeners สำหรับปุ่มเขียว
+        greenBtn.addEventListener('click', function() {
+            changeBackgroundColor(
+                '#27ae60', 
+                'เขียว 🟢', 
+                'linear-gradient(135deg, #27ae60 0%, #229954 100%)'
+            );
+            console.log('เปลี่ยนเป็นสีเขียว');
+        });
+
+        // เพิ่ม Event Listeners สำหรับปุ่มน้ำเงิน
+        blueBtn.addEventListener('click', function() {
+            changeBackgroundColor(
+                '#3498db', 
+                'น้ำเงิน 🔵', 
+                'linear-gradient(135deg, #3498db 0%, #2980b9 100%)'
+            );
+            console.log('เปลี่ยนเป็นสีน้ำเงิน');
+        });
+
+        // เพิ่มฟังก์ชันพิเศษ: กดปุ่ม R, G, B บนคีย์บอร์ด
+        document.addEventListener('keypress', function(event) {
+            switch(event.key.toLowerCase()) {
+                case 'r':
+                    redBtn.click();
+                    break;
+                case 'g':
+                    greenBtn.click();
+                    break;
+                case 'b':
+                    blueBtn.click();
+                    break;
+            }
+        });
+
+        // เพิ่มเอฟเฟกต์เสียงเมื่อคลิก (จำลอง)
+        function playClickSound() {
+            // สร้างเสียงคลิกด้วย Web Audio API
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            oscillator.frequency.setValueAtTime(800, audioContext.currentTime);
+            gainNode.gain.setValueAtTime(0.1, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.1);
+            
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + 0.1);
+        }
+
+        // เพิ่มเสียงให้กับทุกปุ่ม
+        [redBtn, greenBtn, blueBtn].forEach(btn => {
+            btn.addEventListener('click', function() {
+                try {
+                    playClickSound();
+                } catch (e) {
+                    // ไม่ต้องทำอะไรถ้าเสียงไม่ทำงาน
+                }
+            });
+        });
+
+        // แสดงข้อความต้อนรับ
+        console.log('🎨 ยินดีต้อนรับสู่เครื่องมือเปลี่ยนสีพื้นหลัง!');
+        console.log('💡 เคล็ดลับ: คุณสามารถกดปุ่ม R, G, B บนคีย์บอร์ดเพื่อเปลี่ยนสีได้ด้วย!');
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9747d0e7d5057337',t:'MTc1NjA5MDU4NC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

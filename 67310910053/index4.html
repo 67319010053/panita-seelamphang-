@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เครื่องคิดเลขบวกเลข</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .calculator-container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #2d3436;
+            margin-bottom: 30px;
+            font-size: 28px;
+            font-weight: 600;
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #636e72;
+            font-weight: 500;
+            font-size: 16px;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 18px;
+            text-align: center;
+            transition: all 0.3s ease;
+            background-color: #f8f9fa;
+        }
+
+        input[type="number"]:focus {
+            outline: none;
+            border-color: #74b9ff;
+            background-color: white;
+            box-shadow: 0 0 0 3px rgba(116, 185, 255, 0.1);
+        }
+
+        .plus-sign {
+            font-size: 36px;
+            color: #74b9ff;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+
+        .calculate-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 20px 0;
+        }
+
+        .calculate-btn:hover {
+            background: linear-gradient(135deg, #0984e3 0%, #0770c4 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(116, 185, 255, 0.3);
+        }
+
+        .calculate-btn:active {
+            transform: translateY(0);
+        }
+
+        .result-container {
+            background: linear-gradient(135deg, #00b894 0%, #00a085 100%);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .result-text {
+            color: white;
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        .result-number {
+            color: white;
+            font-size: 36px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .clear-btn {
+            background: #e17055;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .clear-btn:hover {
+            background: #d63031;
+            transform: translateY(-1px);
+        }
+
+        @media (max-width: 480px) {
+            .calculator-container {
+                padding: 30px 20px;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+            
+            .result-number {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator-container">
+        <h1>🧮 เครื่องคิดเลขบวกเลข</h1>
+        
+        <div class="input-group">
+            <label for="number1">ตัวเลขที่ 1</label>
+            <input type="number" id="number1" placeholder="กรอกตัวเลขแรก" step="any">
+        </div>
+        
+        <div class="plus-sign">+</div>
+        
+        <div class="input-group">
+            <label for="number2">ตัวเลขที่ 2</label>
+            <input type="number" id="number2" placeholder="กรอกตัวเลขที่สอง" step="any">
+        </div>
+        
+        <button class="calculate-btn" onclick="calculateSum()">🔢 คำนวณ</button>
+        
+        <div class="result-container" id="resultContainer">
+            <div>
+                <div class="result-text">ผลรวม</div>
+                <div class="result-number" id="result">-</div>
+            </div>
+        </div>
+        
+        <button class="clear-btn" onclick="clearCalculator()">🗑️ ล้างข้อมูล</button>
+    </div>
+
+    <script>
+        function calculateSum() {
+            // รับค่าจาก input
+            const number1 = parseFloat(document.getElementById('number1').value);
+            const number2 = parseFloat(document.getElementById('number2').value);
+            
+            // ตรวจสอบว่าผู้ใช้กรอกตัวเลขหรือไม่
+            if (isNaN(number1) || isNaN(number2)) {
+                alert('กรุณากรอกตัวเลขให้ครบทั้งสองช่อง');
+                return;
+            }
+            
+            // คำนวณผลรวม
+            const sum = number1 + number2;
+            
+            // แสดงผลรวม
+            document.getElementById('result').textContent = sum.toLocaleString('th-TH');
+            
+            // เพิ่มเอฟเฟกต์แอนิเมชัน
+            const resultContainer = document.getElementById('resultContainer');
+            resultContainer.style.transform = 'scale(1.05)';
+            setTimeout(() => {
+                resultContainer.style.transform = 'scale(1)';
+            }, 200);
+        }
+        
+        function clearCalculator() {
+            // ล้างค่าใน input
+            document.getElementById('number1').value = '';
+            document.getElementById('number2').value = '';
+            
+            // ล้างผลลัพธ์
+            document.getElementById('result').textContent = '-';
+            
+            // โฟกัสที่ช่องแรก
+            document.getElementById('number1').focus();
+        }
+        
+        // เพิ่มฟังก์ชันกด Enter เพื่อคำนวณ
+        document.addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                calculateSum();
+            }
+        });
+        
+        // เพิ่มเอฟเฟกต์เมื่อพิมพ์ตัวเลข
+        document.getElementById('number1').addEventListener('input', function() {
+            this.style.borderColor = '#74b9ff';
+        });
+        
+        document.getElementById('number2').addEventListener('input', function() {
+            this.style.borderColor = '#74b9ff';
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9747ceb245ba7337',t:'MTc1NjA5MDQ5NC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
